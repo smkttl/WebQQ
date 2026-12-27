@@ -491,7 +491,7 @@ class OneBotConnection:
                 if approve and remark and action == "set_friend_add_request":
                     params["remark"] = str(remark)
             else:
-                if self.backend == "snowluma":
+                if isinstance(self, SnowLumaConnection):
                     params["sub_type"] = str(record.get("sub_type") or "add")
                 if not approve and reason:
                     params["reason"] = str(reason)
@@ -1397,9 +1397,17 @@ class SnowLumaConnection(OneBotConnection):
         raise RuntimeError(self.capability_error("collection_create"))
 
 
+class NotRainMeowConnection(SnowLumaConnection):
+    backend = "nrm"
+
+
 def create_backend(config, store, plugins=None, request_store=None):
     normalized = normalize_config(config)
-    connection_type = SnowLumaConnection if normalized["backend"] == "snowluma" else NapCatConnection
+    connection_type = {
+        "napcat": NapCatConnection,
+        "snowluma": SnowLumaConnection,
+        "nrm": NotRainMeowConnection,
+    }[normalized["backend"]]
     return connection_type(
         normalized["ws_url"],
         normalized["ws_token"],

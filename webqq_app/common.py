@@ -56,6 +56,7 @@ DEFAULT_CONFIG = {
 BACKEND_NAMES = {
     "napcat": "NapCat",
     "snowluma": "SnowLuma",
+    "nrm": "NotRainMeow",
 }
 
 BACKEND_CAPABILITIES = {
@@ -73,9 +74,11 @@ BACKEND_CAPABILITIES = {
     },
 }
 
+BACKEND_CAPABILITIES["nrm"] = BACKEND_CAPABILITIES["snowluma"].copy()
+
 CAPABILITY_REASONS = {
-    "online_file_transfer": "Private online file transfers are unavailable with SnowLuma",
-    "collection_create": "Collection creation is unavailable with SnowLuma",
+    "online_file_transfer": "Private online file transfers are unavailable with {}",
+    "collection_create": "Collection creation is unavailable with {}",
 }
 
 
@@ -164,7 +167,7 @@ def normalize_config(cfg):
     backend = str(normalized.get("backend") or "napcat").strip().lower()
     if backend not in BACKEND_NAMES:
         raise ValueError(
-            "invalid backend {!r}; expected one of: napcat, snowluma".format(backend)
+            "invalid backend {!r}; expected one of: napcat, snowluma, nrm".format(backend)
         )
     normalized["backend"] = backend
     token = normalized.get("ws_token")
@@ -186,7 +189,7 @@ def capability_error(backend, capability):
     return CAPABILITY_REASONS.get(
         capability,
         "This feature is unavailable with {}".format(backend_name(backend)),
-    )
+    ).format(backend_name(backend))
 
 
 def save_config(cfg):

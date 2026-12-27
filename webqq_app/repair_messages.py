@@ -207,7 +207,7 @@ async def run(args):
         if status.returncode == 0:
             raise RuntimeError("stop WebQQ.service before applying saved-message repairs")
     config = normalize_config(json.loads(Path(args.config).read_text()))
-    if config["backend"] != "snowluma":
+    if config["backend"] not in ("snowluma", "nrm"):
         raise RuntimeError("saved-message recovery requires the configured Snowluma backend")
     headers = {"Authorization": f"Bearer {config['ws_token']}"} if config["ws_token"] else {}
     async with aiohttp.ClientSession() as session:

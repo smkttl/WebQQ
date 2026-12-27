@@ -8,7 +8,7 @@ A lightweight web-based QQ client that connects to a local [NapCat](https://gith
 - Last 1000 messages per chat (group / private) persisted to disk
 - Browser-based UI with dark theme
 - Token-based web login
-- Configurable NapCat or SnowLuma backend with automatic reconnection
+- Configurable NapCat, SnowLuma or NotRainMeow backend with automatic reconnection
 - Chat list with friend/group name resolution
 - Marks private/group chats as read when opened
 - Folder-copy plugin system with per-plugin config and web UI controls
@@ -24,15 +24,15 @@ A lightweight web-based QQ client that connects to a local [NapCat](https://gith
 ## Requirements
 
 - Python 3.8+
-- A running NapCat or SnowLuma instance with a OneBot v11 WebSocket server
+- A running NapCat, SnowLuma or NotRainMeow instance with a OneBot v11 WebSocket server
 
 ## Quick Start
 
-1. Install NapCat or SnowLuma and add a **WebSocket Server** (not client) listener. Pick any port and copy the generated token.
+1. Install NapCat, SnowLuma or NotRainMeow and add a **WebSocket Server** (not client) listener. Pick any port and copy the generated token.
 2. `pip install -r requirements.txt`
 3. `cp config.json.example config.json`
 4. Edit `config.json`:
-   - Set `backend` to `napcat` or `snowluma`
+   - Set `backend` to `napcat`, `snowluma` or `nrm`
    - Set `ws_token` to the token from step 1
    - Set `ws_url` to the backend WebSocket URL
    - Set `web_token` to your desired browser login password
@@ -50,7 +50,9 @@ For NapCat, use a URL such as `ws://localhost:49341/?message_post_format=array`.
 }
 ```
 
-SnowLuma compatibility is best-effort. Private online file transfers and collection creation are unavailable there; the API reports these as unsupported and the WebUI/TUI disable their controls.
+For NotRainMeow 0.19.0, use the SnowLuma WebSocket settings above with `"backend": "nrm"`. Temporary private messages include the source group ID when available.
+
+SnowLuma and NotRainMeow compatibility is best-effort. Private online file transfers and collection creation are unavailable there; the API reports these as unsupported and the WebUI/TUI disable their controls.
 
 ## Terminal Client
 

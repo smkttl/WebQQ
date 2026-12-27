@@ -45,6 +45,11 @@ class BackendConfigTests(unittest.TestCase):
         self.assertEqual(napcat.backend_name, "NapCat")
         self.assertEqual(snowluma.backend_name, "SnowLuma")
 
+    def test_nrm_backend(self):
+        connection = create_backend({"backend": "nrm", "ws_url": "ws://x"}, SimpleNamespace())
+        self.assertEqual(connection.backend_name, "NotRainMeow")
+        self.assertEqual(backend_capabilities("nrm"), backend_capabilities("snowluma"))
+
     def test_snowluma_capabilities(self):
         capabilities = backend_capabilities("snowluma")
         self.assertFalse(capabilities["online_file_transfer"])
